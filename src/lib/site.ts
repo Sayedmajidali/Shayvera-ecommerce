@@ -7,7 +7,7 @@ export const siteConfig = {
   customerCareEmail: "customercare@shayvera.in",
   instagram: {
     handle: "@shayverafoods",
-    url: "https://www.instagram.com/shayverafoods?knvt=Mmg2c2twYXF5eGgy",
+    url: "https://www.instagram.com/shayverafoods?lqvp=b3VoazhrMnE5a3J0",
   },
   description:
     "Shayvera Food brings honest, everyday food back to Indian kitchens — spices and masalas, dry fruits, nuts and roasted makhana, carefully selected and hygienically packed.",
