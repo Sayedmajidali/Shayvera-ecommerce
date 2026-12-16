@@ -15,6 +15,15 @@ test("mobile navigation and layout", async ({ page }) => {
   await expect(page.getByRole("dialog").getByText("In stock only")).toBeVisible();
 });
 
+test("product images fit the gallery on mobile", async ({ page }) => {
+  await page.goto("/product/makhana-himalayan-salt-pepper");
+  const gallery = page.getByTestId("gallery-main");
+  const image = gallery.locator("img").first();
+
+  await expect(image).toHaveCSS("object-fit", "contain");
+  await expect(image).toHaveCSS("transform", "none");
+});
+
 test("a phone shopper can buy with Cash on Delivery and see the order", async ({ page }) => {
   await addProductToCart(page, "cashews-w320");
   await page.goto("/checkout");

@@ -57,8 +57,8 @@ function NavButton({
 }
 
 /**
- * Product images: thumbnails, cross-fade between images, hover magnification on desktop, swipe on
- * touch screens, and a fullscreen viewer with previous/next and keyboard navigation.
+ * Product images: thumbnails, cross-fade between images, swipe on touch screens, and a fullscreen
+ * viewer with previous/next and keyboard navigation.
  */
 export function ProductGallery({ images, name }: { images: Img[]; name: string }) {
   const [active, setActive] = useState(0);
@@ -136,7 +136,8 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
             fill
             priority
             sizes="(min-width: 1024px) 45vw, 100vw"
-            className="animate-in fade-in-0 object-contain duration-300"
+            className="animate-in fade-in-0 duration-300"
+            style={{ objectFit: "contain" }}
           />
         </div>
         {/* Real (non-hidden) image description for assistive technology. */}
