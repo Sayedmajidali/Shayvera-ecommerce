@@ -65,6 +65,8 @@ test("product gallery: next/previous, fullscreen viewer with keyboard navigation
   const main = page.getByTestId("gallery-main");
   await expect(main.getByText("1 / 3")).toBeVisible();
   await main.hover();
+  await expect(main.locator("img").first()).toHaveClass(/object-contain/);
+  await expect(main.locator("img").first()).toHaveCSS("transform", "none");
   await main.getByRole("button", { name: "Next image" }).click();
   await expect(main.getByText("2 / 3")).toBeVisible();
   await expect(page.getByRole("tab", { name: "Show image 2 of 3" })).toHaveAttribute(

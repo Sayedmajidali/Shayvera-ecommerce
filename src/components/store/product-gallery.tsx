@@ -63,7 +63,6 @@ function NavButton({
 export function ProductGallery({ images, name }: { images: Img[]; name: string }) {
   const [active, setActive] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
-  const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const count = images.length;
   const prev = useCallback(() => setActive((i) => (i - 1 + count) % count), [count]);
   const next = useCallback(() => setActive((i) => (i + 1) % count), [count]);
@@ -125,18 +124,8 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
         data-testid="gallery-main"
         {...swipe}
       >
-        {/* Magnifier: on fine pointers the image scales 2× around the cursor. */}
         <div
-          className="absolute inset-0 [@media(pointer:fine)]:cursor-zoom-in"
-          onPointerMove={(e) => {
-            if (e.pointerType !== "mouse") return;
-            const r = e.currentTarget.getBoundingClientRect();
-            setZoom({
-              x: ((e.clientX - r.left) / r.width) * 100,
-              y: ((e.clientY - r.top) / r.height) * 100,
-            });
-          }}
-          onPointerLeave={() => setZoom(null)}
+          className="absolute inset-0 cursor-zoom-in"
           onClick={() => setFullscreen(true)}
           aria-hidden
         >
@@ -147,12 +136,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
             fill
             priority
             sizes="(min-width: 1024px) 45vw, 100vw"
-            className="animate-in fade-in-0 object-cover duration-300 will-change-transform"
-            style={{
-              transform: zoom ? "scale(2)" : undefined,
-              transformOrigin: zoom ? `${zoom.x}% ${zoom.y}%` : undefined,
-              transition: "transform 250ms var(--ease-out)",
-            }}
+            className="animate-in fade-in-0 object-contain duration-300"
           />
         </div>
         {/* Real (non-hidden) image description for assistive technology. */}
