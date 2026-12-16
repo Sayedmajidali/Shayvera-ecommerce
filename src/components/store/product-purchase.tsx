@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -70,6 +70,27 @@ export function ProductPurchase({
   const maxQty = Math.min(MAX_PER_LINE, variant?.stock ?? 0);
   const soldOut = !variant || variant.stock <= 0;
 
+  // On phones, once the buttons have scrolled up out of view, keep price + Add to cart at the bottom.
+  const actions = useRef<HTMLDivElement>(null);
+  const [pastActions, setPastActions] = useState(false);
+  useEffect(() => {
+    const el = actions.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) setPastActions(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  // Leave room under the page footer while the bar is showing.
+  useEffect(() => {
+    if (!pastActions || !window.matchMedia("(max-width: 1023px)").matches) return;
+    document.body.style.paddingBottom = "5.5rem";
+    return () => {
+      document.body.style.paddingBottom = "";
+    };
+  }, [pastActions]);
+
   return (
     <div className="space-y-6">
       {variant && (
@@ -99,7 +120,9 @@ export function ProductPurchase({
                     isSelected
                       ? "border-primary bg-primary text-primary-foreground"
                       : "bg-card hover:border-foreground/40",
-                    v.stock <= 0 && !isSelected && "text-muted-foreground line-through decoration-1",
+                    v.stock <= 0 &&
+                      !isSelected &&
+                      "text-muted-foreground line-through decoration-1",
                   )}
                 >
                   {v.name}
@@ -161,7 +184,7 @@ export function ProductPurchase({
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div ref={actions} className="flex flex-wrap items-center gap-3">
         <QuantityStepper
           value={qty}
           onChange={setQty}
@@ -191,6 +214,30 @@ export function ProductPurchase({
         <WishlistButton productId={product.id} productName={product.name} variant="full" />
       </div>
       {variant && <p className="text-muted-foreground text-xs">SKU: {variant.sku}</p>}
+
+      {pastActions && variant && (
+        <div
+          className="bg-background/95 animate-in slide-in-from-bottom fixed inset-x-0 bottom-0 z-40 border-t px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgb(0_0_0/0.15)] backdrop-blur duration-300 lg:hidden"
+          data-testid="sticky-purchase"
+        >
+          <div className="mx-auto flex max-w-xl items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium">
+                {product.name}
+                {variant.name && variant.name !== product.name ? ` · ${variant.name}` : ""}
+              </p>
+              <Price paise={variant.pricePaise} compareAtPaise={variant.compareAtPricePaise} />
+            </div>
+            <AddToCartButton
+              variantId={!soldOut ? variant.id : null}
+              quantity={qty}
+              disabled={soldOut}
+              className="shrink-0"
+              label={soldOut ? "Sold out" : "Add to cart"}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -68,6 +68,24 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
   const next = useCallback(() => setActive((i) => (i + 1) % count), [count]);
   const swipe = useSwipe(prev, next);
   const current = images[active];
+  const thumbs = useRef<HTMLDivElement>(null);
+
+  // Keep the active thumbnail visible in the scrolling strip (without scrolling the page).
+  useEffect(() => {
+    const strip = thumbs.current;
+    const thumb = strip?.children[active] as HTMLElement | undefined;
+    if (!strip || !thumb || strip.scrollWidth <= strip.clientWidth) return;
+    strip.scrollTo({
+      left: thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [active]);
+
+  // One frame shape for every image (taken from the first one, kept between portrait 4:5 and
+  // landscape 5:4), so the page doesn't jump while swiping between images of different shapes.
+  const first = images[0];
+  const ratio =
+    first?.width && first.height ? Math.min(1.25, Math.max(0.8, first.width / first.height)) : 0.8;
 
   if (!current) {
     return (
@@ -89,7 +107,8 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
     <div className="flex w-full min-w-0 flex-col-reverse items-start gap-4 md:flex-row">
       {count > 1 && (
         <div
-          className="flex max-w-full gap-3 overflow-x-auto p-1 md:flex-col md:overflow-visible md:p-0"
+          ref={thumbs}
+          className="flex max-w-full snap-x [scrollbar-width:none] gap-2 overflow-x-auto p-1 sm:gap-3 md:flex-col md:overflow-visible md:p-0 [&::-webkit-scrollbar]:hidden"
           role="tablist"
           aria-label="Product images"
         >
@@ -111,7 +130,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
                 }
               }}
               className={cn(
-                "relative aspect-[4/5] w-16 shrink-0 overflow-hidden rounded-xl border-2 transition duration-300 hover:-translate-y-0.5 md:w-20",
+                "relative aspect-[4/5] w-14 shrink-0 snap-start overflow-hidden rounded-xl border-2 transition duration-300 hover:-translate-y-0.5 sm:w-16 md:w-20",
                 i === active
                   ? "border-primary ring-primary/20 ring-4"
                   : "border-transparent opacity-70 hover:opacity-100",
@@ -126,12 +145,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
       <div
         className="group bg-muted shadow-soft relative aspect-[var(--gallery-aspect)] w-full min-w-0 touch-pan-y overflow-hidden rounded-3xl md:aspect-[4/5] md:flex-1"
         data-testid="gallery-main"
-        style={
-          {
-            "--gallery-aspect":
-              current.width && current.height ? `${current.width} / ${current.height}` : "4 / 5",
-          } as React.CSSProperties
-        }
+        style={{ "--gallery-aspect": String(ratio) } as React.CSSProperties}
         {...swipe}
       >
         <div
@@ -192,7 +206,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
           <DialogDescription className="sr-only">
             Use the left and right arrow keys to move between images.
           </DialogDescription>
-          <div className="relative flex h-full flex-col" {...swipe}>
+          <div className="relative flex h-full min-h-0 min-w-0 flex-col" {...swipe}>
             <div className="relative flex-1">
               <Image
                 key={current.url}
@@ -218,7 +232,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
               )}
             </div>
             {count > 1 && (
-              <div className="flex items-center justify-center gap-2 p-4">
+              <div className="flex [scrollbar-width:none] items-center justify-center-safe gap-2 overflow-x-auto p-4 [&::-webkit-scrollbar]:hidden">
                 {images.map((img, i) => (
                   <button
                     key={img.url}
@@ -227,7 +241,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
                     aria-pressed={i === active}
                     onClick={() => setActive(i)}
                     className={cn(
-                      "relative aspect-[4/5] w-12 overflow-hidden rounded-lg border-2 transition",
+                      "relative aspect-[4/5] w-12 shrink-0 overflow-hidden rounded-lg border-2 transition",
                       i === active
                         ? "border-white"
                         : "border-transparent opacity-50 hover:opacity-90",
@@ -236,7 +250,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
                     <Image src={img.url} alt="" fill sizes="48px" className="object-cover" />
                   </button>
                 ))}
-                <span className="ml-3 text-sm text-white/70 tabular-nums">
+                <span className="ml-3 shrink-0 text-sm text-white/70 tabular-nums">
                   {active + 1} / {count}
                 </span>
               </div>

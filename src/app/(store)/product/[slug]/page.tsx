@@ -89,7 +89,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
   };
 
   return (
-    <div className="container-page py-10">
+    <div className="container-page py-6 sm:py-10">
       <Breadcrumbs
         items={[
           { label: "Shop", href: "/shop" },
@@ -97,7 +97,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
           { label: product.name },
         ]}
       />
-      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
+      <div className="mt-4 grid grid-cols-1 gap-8 sm:mt-8 sm:gap-10 lg:grid-cols-2 lg:gap-16">
         <ProductGallery
           images={product.images.map((i) => ({
             url: i.url,
@@ -114,7 +114,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
             </p>
           )}
           <div className="mt-2 flex items-start gap-3">
-            <h1 className="heading-display text-4xl leading-tight sm:text-5xl">{product.name}</h1>
+            <h1 className="heading-display text-3xl leading-tight sm:text-5xl">{product.name}</h1>
             <VegMark vegetarian={product.isVegetarian} className="mt-3" />
           </div>
           {product.ratingCount > 0 && (
@@ -123,7 +123,9 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
             </a>
           )}
           {product.shortDescription && (
-            <p className="text-muted-foreground mt-4 text-lg">{product.shortDescription}</p>
+            <p className="text-muted-foreground mt-3 text-base sm:mt-4 sm:text-lg">
+              {product.shortDescription}
+            </p>
           )}
           {unavailable && (
             <p
@@ -213,7 +215,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
         </div>
       </div>
 
-      <section id="reviews" className="mt-24 scroll-mt-24">
+      <section id="reviews" className="mt-16 scroll-mt-24 sm:mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="heading-display text-3xl">Customer reviews</h2>
           <ReviewForm slug={product.slug} signedIn={!!user} existing={ownReview} />
@@ -252,7 +254,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
       </section>
 
       {related.length > 0 && (
-        <section className="mt-24">
+        <section className="mt-16 sm:mt-24">
           <h2 className="heading-display mb-8 text-3xl">You may also like</h2>
           <ProductGrid products={related} />
         </section>
