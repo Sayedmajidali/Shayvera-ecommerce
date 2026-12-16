@@ -99,7 +99,12 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
       />
       <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
         <ProductGallery
-          images={product.images.map((i) => ({ url: i.url, alt: i.alt }))}
+          images={product.images.map((i) => ({
+            url: i.url,
+            alt: i.alt,
+            width: i.width,
+            height: i.height,
+          }))}
           name={product.name}
         />
         <div className="lg:py-4">

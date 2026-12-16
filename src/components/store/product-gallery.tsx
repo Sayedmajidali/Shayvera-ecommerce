@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { cn } from "@/lib/utils";
 import { siteImageHref } from "@/lib/site-images";
 
-type Img = { url: string; alt: string };
+type Img = { url: string; alt: string; width: number | null; height: number | null };
 
 /** Swipe left/right with touch (pointer events; mouse and pen are left to click/zoom). */
 function useSwipe(onPrev: () => void, onNext: () => void) {
@@ -120,8 +120,14 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
       )}
 
       <div
-        className="group bg-muted shadow-soft relative aspect-[4/5] w-full min-w-0 touch-pan-y overflow-hidden rounded-3xl md:flex-1"
+        className="group bg-muted shadow-soft relative aspect-[var(--gallery-aspect)] w-full min-w-0 touch-pan-y overflow-hidden rounded-3xl md:aspect-[4/5] md:flex-1"
         data-testid="gallery-main"
+        style={
+          {
+            "--gallery-aspect":
+              current.width && current.height ? `${current.width} / ${current.height}` : "4 / 5",
+          } as React.CSSProperties
+        }
         {...swipe}
       >
         <div

@@ -22,6 +22,16 @@ test("product images fit the gallery on mobile", async ({ page }) => {
 
   await expect(image).toHaveCSS("object-fit", "contain");
   await expect(image).toHaveCSS("transform", "none");
+  await expect
+    .poll(() => image.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0);
+  const [frameRatio, imageRatio] = await page.evaluate(() => {
+    const frame = document.querySelector<HTMLElement>('[data-testid="gallery-main"]')!;
+    const image = frame.querySelector("img")!;
+    const rect = frame.getBoundingClientRect();
+    return [rect.width / rect.height, image.naturalWidth / image.naturalHeight];
+  });
+  expect(Math.abs(frameRatio - imageRatio)).toBeLessThan(0.01);
 });
 
 test("a phone shopper can buy with Cash on Delivery and see the order", async ({ page }) => {
