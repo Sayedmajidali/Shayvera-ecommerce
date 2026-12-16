@@ -86,9 +86,13 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
   }
 
   return (
-    <div className="flex flex-col-reverse items-start gap-4 md:flex-row">
+    <div className="flex w-full min-w-0 flex-col-reverse items-start gap-4 md:flex-row">
       {count > 1 && (
-        <div className="flex gap-3 md:flex-col" role="tablist" aria-label="Product images">
+        <div
+          className="flex max-w-full gap-3 overflow-x-auto p-1 md:flex-col md:overflow-visible md:p-0"
+          role="tablist"
+          aria-label="Product images"
+        >
           {images.map((img, i) => (
             <button
               key={img.url}
@@ -107,7 +111,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
                 }
               }}
               className={cn(
-                "relative aspect-[4/5] w-16 overflow-hidden rounded-xl border-2 transition duration-300 hover:-translate-y-0.5 md:w-20",
+                "relative aspect-[4/5] w-16 shrink-0 overflow-hidden rounded-xl border-2 transition duration-300 hover:-translate-y-0.5 md:w-20",
                 i === active
                   ? "border-primary ring-primary/20 ring-4"
                   : "border-transparent opacity-70 hover:opacity-100",

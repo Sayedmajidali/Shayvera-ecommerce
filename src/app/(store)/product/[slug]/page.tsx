@@ -97,7 +97,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
           { label: product.name },
         ]}
       />
-      <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
         <ProductGallery
           images={product.images.map((i) => ({
             url: i.url,
@@ -107,7 +107,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
           }))}
           name={product.name}
         />
-        <div className="lg:py-4">
+        <div className="min-w-0 lg:py-4">
           {product.brand && (
             <p className="text-brand text-xs font-medium tracking-[0.2em] uppercase">
               {product.brand}
@@ -161,7 +161,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
           <Accordion type="multiple" defaultValue={["description", "info"]} className="mt-8">
             <AccordionItem value="description">
               <AccordionTrigger>Description</AccordionTrigger>
-              <AccordionContent className="text-muted-foreground space-y-3 leading-7 whitespace-pre-line">
+              <AccordionContent className="text-muted-foreground space-y-3 leading-7 break-words whitespace-pre-line">
                 {product.description}
               </AccordionContent>
             </AccordionItem>
@@ -175,11 +175,17 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
                       <tr key={row.label} className="align-top">
                         <th
                           scope="row"
-                          className="text-muted-foreground w-40 py-2.5 pr-4 text-left font-normal"
+                          className="text-muted-foreground w-32 py-2.5 pr-4 text-left font-normal sm:w-40"
                         >
                           {row.label}
                         </th>
-                        <td className={row.kind === "mono" ? "py-2.5 font-mono" : "py-2.5"}>
+                        <td
+                          className={
+                            row.kind === "mono"
+                              ? "py-2.5 font-mono break-all"
+                              : "py-2.5 break-words"
+                          }
+                        >
                           {row.kind === "veg" ? (
                             <span className="flex items-center gap-2">
                               <VegMark vegetarian={product.isVegetarian} /> {row.value}
