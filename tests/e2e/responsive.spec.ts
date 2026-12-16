@@ -3,6 +3,7 @@ import { addProductToCart, db, fillCheckout } from "./helpers";
 
 test("mobile navigation and layout", async ({ page }) => {
   await page.goto("/");
+  await expect(page.getByTestId("home-primary-hero-image")).toHaveCSS("object-fit", "contain");
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("dialog").getByRole("link", { name: "Dry Fruits" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Dry Fruits" })).toBeVisible();

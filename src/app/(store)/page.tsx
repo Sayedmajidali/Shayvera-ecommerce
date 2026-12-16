@@ -250,7 +250,8 @@ export default async function HomePage() {
                   fill
                   priority
                   sizes="(min-width: 1024px) 30vw, 60vw"
-                  className="parallax object-cover"
+                  className="parallax object-contain lg:object-cover"
+                  data-testid="home-primary-hero-image"
                 />
               </div>
             )}
@@ -263,7 +264,7 @@ export default async function HomePage() {
                     fill
                     priority
                     sizes="(min-width: 1024px) 20vw, 40vw"
-                    className="parallax object-cover"
+                    className="parallax object-contain lg:object-cover"
                   />
                 </div>
                 <div className="bg-card shadow-soft animate-float rounded-2xl border p-4 [animation-delay:-3s]">
