@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/shared/empty-state";
 import {
   ActiveFilters,
+  CategoryChips,
   FilterSidebar,
   MobileFilters,
   SortSelect,
@@ -35,18 +36,17 @@ export async function ProductListing({
     <div className="flex gap-10">
       <FilterSidebar categories={cats} showCategories={showCategoryFilter} />
       <div className="min-w-0 flex-1">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+        {showCategoryFilter && <CategoryChips categories={cats} />}
+        <div className="mb-4 flex items-center justify-between gap-2 sm:mb-6 sm:gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <MobileFilters categories={cats} showCategories={showCategoryFilter} />
-            <p className="text-muted-foreground text-sm" aria-live="polite">
+            <p className="text-muted-foreground truncate text-sm" aria-live="polite">
               {result.total} {result.total === 1 ? "product" : "products"}
             </p>
           </div>
           <SortSelect options={SORT_OPTIONS} />
         </div>
-        <div className="mb-6">
-          <ActiveFilters categories={cats} />
-        </div>
+        <ActiveFilters categories={cats} />
         {result.items.length === 0 ? (
           <EmptyState
             icon={PackageSearch}

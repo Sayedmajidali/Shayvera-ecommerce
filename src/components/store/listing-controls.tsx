@@ -48,7 +48,11 @@ export function SortSelect({ options }: { options: Record<string, string> }) {
         value={params.get("sort") ?? "featured"}
         onValueChange={(v) => update({ sort: v === "featured" ? null : v })}
       >
-        <SelectTrigger id="sort" className="h-9 w-44 rounded-full" aria-label="Sort products">
+        <SelectTrigger
+          id="sort"
+          className="h-9 w-36 rounded-full sm:w-44"
+          aria-label="Sort products"
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectContent align="end">
@@ -189,6 +193,45 @@ export function FilterSidebar({
   );
 }
 
+/** Phones and tablets: one-tap category filter as a sideways-scrolling row of pills. */
+export function CategoryChips({ categories }: { categories: Category[] }) {
+  const { params, update, pending } = useParamUpdater();
+  const active = params.get("category");
+  const pill = (selected: boolean) =>
+    `shrink-0 rounded-full border px-3.5 py-1.5 text-sm whitespace-nowrap transition ${
+      selected
+        ? "border-primary bg-primary text-primary-foreground"
+        : "bg-card text-foreground hover:border-foreground/40"
+    }`;
+  return (
+    <nav
+      aria-label="Categories"
+      aria-busy={pending}
+      className="-mx-4 mb-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:hidden [&::-webkit-scrollbar]:hidden"
+    >
+      <button
+        type="button"
+        aria-pressed={!active}
+        onClick={() => update({ category: null })}
+        className={pill(!active)}
+      >
+        All
+      </button>
+      {categories.map((c) => (
+        <button
+          key={c.slug}
+          type="button"
+          aria-pressed={active === c.slug}
+          onClick={() => update({ category: c.slug })}
+          className={pill(active === c.slug)}
+        >
+          {c.name}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
 export function MobileFilters({
   categories,
   showCategories = true,
@@ -242,7 +285,7 @@ export function ActiveFilters({ categories }: { categories: Category[] }) {
     chips.push({ key: "stock", label: "In stock", clear: { inStock: null } });
   if (!chips.length) return null;
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="mb-4 flex flex-wrap items-center gap-2 sm:mb-6">
       {chips.map((c) => (
         <button
           key={c.key}

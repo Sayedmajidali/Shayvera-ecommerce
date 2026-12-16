@@ -30,7 +30,7 @@ export function ProductCard({
         href={`/product/${product.slug}`}
         aria-hidden
         tabIndex={-1}
-        className="bg-muted relative block aspect-[4/5] overflow-hidden rounded-xl [mask-image:radial-gradient(white,black)]"
+        className="relative block aspect-square overflow-hidden rounded-xl bg-white [mask-image:radial-gradient(white,black)]"
       >
         {primary ? (
           <>
@@ -40,7 +40,7 @@ export function ProductCard({
               fill
               priority={priority}
               sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw"
-              className="zoom-img object-cover"
+              className="zoom-img object-contain"
             />
             {secondary && (
               <Image
@@ -48,7 +48,7 @@ export function ProductCard({
                 alt=""
                 fill
                 sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw"
-                className="zoom-img object-cover opacity-0 transition-[opacity,transform] duration-700 group-hover:opacity-100"
+                className="zoom-img bg-white object-contain opacity-0 transition-[opacity,transform] duration-700 group-hover:opacity-100"
               />
             )}
           </>
@@ -63,7 +63,7 @@ export function ProductCard({
             className="zoom-img object-cover"
           />
         )}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+        <div className="absolute top-2 left-2 flex flex-col gap-1.5 sm:top-3 sm:left-3">
           {!product.inStock && <Badge variant="secondary">Sold out</Badge>}
           {product.inStock && product.compareAtPaise && <Badge variant="brand">Sale</Badge>}
           {product.inStock && product.isNew && !product.compareAtPaise && (
@@ -74,7 +74,7 @@ export function ProductCard({
         </div>
         <span className="sr-only">{product.name}</span>
       </Link>
-      <div className="absolute top-5 right-5 flex flex-col items-end gap-2">
+      <div className="absolute top-4 right-4 flex flex-col items-end gap-2 sm:top-5 sm:right-5">
         <WishlistButton productId={product.id} productName={product.name} />
         {/* Revealed on hover/focus with pointer devices; always visible on touch screens. */}
         <div className="flex flex-col items-end gap-2 transition-[opacity,transform] duration-300 ease-[var(--ease-out)] [@media(hover:hover)]:translate-x-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:translate-x-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:translate-x-0 [@media(hover:hover)]:group-hover:opacity-100">
@@ -89,11 +89,11 @@ export function ProductCard({
           )}
         </div>
       </div>
-      <div className="mt-3 flex flex-1 flex-col gap-1 px-1.5">
+      <div className="mt-2.5 flex flex-1 flex-col gap-1 px-1 sm:mt-3 sm:px-1.5">
         <p className="text-primary text-[11px] font-medium tracking-wider uppercase">
           {product.categoryName}
         </p>
-        <h3 className="text-[15px] leading-snug font-medium">
+        <h3 className="line-clamp-2 text-sm leading-snug font-medium sm:text-[15px]">
           <Link href={`/product/${product.slug}`} className="link-draw">
             {product.name}
           </Link>
