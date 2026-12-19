@@ -23,7 +23,6 @@ import { SplitHeading } from "@/components/motion/split-heading";
 import {
   Shiny,
   Spotlight,
-  StarCta,
   TiltTile,
   TrustLoop,
   VelocityTicker,
@@ -164,24 +163,32 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="bg-aura relative overflow-hidden">
-        <div className="container-page grid items-center gap-10 pt-8 pb-14 sm:pt-12 lg:grid-cols-2 lg:gap-16 lg:pt-16 lg:pb-24">
-          <div className="max-w-xl">
-            <p className="animate-fade-up text-primary flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] uppercase">
-              <span className="bg-leaf h-px w-6" aria-hidden />
+      {/* Hero: an inset deep-green panel with the photo on a cream card. */}
+      <section className="container-page pt-4 pb-10 sm:pt-6 sm:pb-14">
+        <div className="bg-deep-aura text-deep-foreground relative grid items-center gap-8 overflow-hidden rounded-[2rem] px-5 pt-10 pb-5 sm:px-10 sm:pt-14 sm:pb-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:rounded-[2.5rem] lg:px-14 lg:py-14 xl:px-16">
+          <Image
+            src="/brand/mark.svg"
+            alt=""
+            width={440}
+            height={296}
+            unoptimized
+            className="pointer-events-none absolute -bottom-16 -left-20 w-[360px] opacity-[0.06] brightness-0 invert select-none lg:w-[520px]"
+          />
+          <div className="relative">
+            <p className="animate-fade-up text-leaf inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap uppercase sm:text-[11px] sm:tracking-[0.2em]">
+              <span className="bg-leaf size-1.5 rounded-full" aria-hidden />
               Spices · Dry fruits · Makhana · Herbal
             </p>
-            <h1 className="reveal-words reveal-words-load heading-display mt-4 text-[2.5rem] leading-[1.05] sm:mt-5 sm:text-6xl xl:text-7xl">
+            <h1 className="reveal-words reveal-words-load heading-display mt-5 text-[2.5rem] leading-[1.05] text-white sm:mt-6 sm:text-6xl xl:text-[4.25rem]">
               <span className="rw" style={{ "--w": 0 } as React.CSSProperties}>
                 Rooted in trust,
               </span>{" "}
               <span className="rw" style={{ "--w": 3 } as React.CSSProperties}>
-                <em className="text-brand not-italic">crafted with care.</em>
+                <em className="text-leaf whitespace-nowrap">crafted with care.</em>
               </span>
             </h1>
             <p
-              className="animate-fade-up text-muted-foreground mt-5 max-w-md text-base leading-7 sm:mt-6 sm:text-lg sm:leading-8"
+              className="animate-fade-up mt-5 max-w-md text-base leading-7 text-white/75 sm:mt-6 sm:text-lg sm:leading-8"
               style={{ animationDelay: "380ms" }}
             >
               Simple, authentic food made from ingredients we can trust — carefully selected,
@@ -191,20 +198,21 @@ export default async function HomePage() {
               className="animate-fade-up mt-7 flex flex-wrap gap-3 sm:mt-8"
               style={{ animationDelay: "500ms" }}
             >
-              <StarCta href="/shop">
-                Shop the pantry <ArrowRight />
-              </StarCta>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="h-12 rounded-full px-6 sm:px-7"
+              <Link
+                href="/shop"
+                className="text-deep inline-flex h-12 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium whitespace-nowrap shadow-sm transition hover:bg-white/90 active:scale-[0.97] sm:px-7 sm:text-[15px] [&_svg]:size-4 [&_svg]:transition-transform hover:[&_svg]:translate-x-1"
               >
-                <Link href="/about">Our promise</Link>
-              </Button>
+                Shop the pantry <ArrowRight />
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex h-12 items-center rounded-full border border-white/30 px-5 text-sm font-medium whitespace-nowrap text-white transition hover:bg-white/10 active:scale-[0.97] sm:px-7 sm:text-[15px]"
+              >
+                Our promise
+              </Link>
             </div>
             <ul
-              className="animate-fade-up text-muted-foreground mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t pt-5 text-[13px] sm:mt-10 sm:gap-x-6 sm:pt-6 sm:text-sm"
+              className="animate-fade-up mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/70 sm:mt-10 sm:gap-x-6 sm:text-sm"
               style={{ animationDelay: "620ms" }}
             >
               {[
@@ -213,16 +221,16 @@ export default async function HomePage() {
                 settings.codEnabled ? "Cash on Delivery" : "Secure payments",
               ].map((t) => (
                 <li key={t} className="flex items-center gap-1.5">
-                  <Check className="text-primary size-4" aria-hidden />
+                  <Check className="text-leaf size-4" aria-hidden />
                   {t}
                 </li>
               ))}
             </ul>
           </div>
           {heroImage && (
-            <figure className="relative mx-auto w-full max-w-md lg:mr-0 lg:max-w-[30rem]">
+            <figure className="relative mx-auto w-full max-w-md lg:mr-0">
               <div
-                className="bg-card shadow-lift relative w-full overflow-hidden rounded-[2rem]"
+                className="relative w-full overflow-hidden rounded-[1.5rem] bg-[#fbf8f1] shadow-2xl shadow-black/25 lg:rounded-[2rem]"
                 style={{ aspectRatio: heroImage.ratio }}
               >
                 <Image
@@ -230,12 +238,12 @@ export default async function HomePage() {
                   alt={heroImage.alt}
                   fill
                   priority
-                  sizes="(min-width: 1024px) 45vw, (min-width: 640px) 28rem, 100vw"
+                  sizes="(min-width: 1024px) 28rem, (min-width: 640px) 28rem, 100vw"
                   className="object-contain"
                   data-testid="home-primary-hero-image"
                 />
               </div>
-              <figcaption className="bg-card/95 shadow-soft absolute -bottom-5 left-4 flex max-w-[16rem] items-center gap-3 rounded-2xl border px-4 py-3 text-[13px] leading-snug font-medium backdrop-blur sm:left-6 sm:max-w-xs sm:text-sm">
+              <figcaption className="text-deep mt-3 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-[13px] leading-snug font-medium shadow-lg sm:text-sm lg:absolute lg:-bottom-5 lg:-left-8 lg:mt-0 lg:max-w-[17rem]">
                 <Image
                   src="/brand/mark.svg"
                   alt=""
