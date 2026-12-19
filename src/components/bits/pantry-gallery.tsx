@@ -48,34 +48,56 @@ export function PantryGallery({ photos }: { photos: PantryPhoto[] }) {
     </ul>
   );
 
+  // Phones: a sideways-scrolling strip of square tiles instead of a very tall masonry wall.
+  const strip = (
+    <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:hidden [&::-webkit-scrollbar]:hidden">
+      {photos.map((p) => (
+        <li key={p.slug} className="w-[62%] shrink-0 snap-start">
+          <Link
+            href={`/product/${p.slug}`}
+            className="bg-muted relative block aspect-square overflow-hidden rounded-2xl"
+          >
+            <Image src={p.img} alt={p.alt || p.name} fill sizes="62vw" className="object-cover" />
+            <span className="from-deep/75 absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent p-3 pt-8 text-sm font-medium text-white">
+              {p.name}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
-    <div ref={ref}>
-      {on ? (
-        <Suspense fallback={fallback}>
-          <Masonry
-            items={photos.map((p) => ({
-              id: p.slug,
-              img: optimised(p.img, 640),
-              width: 400,
-              height: p.tall ? 540 : 420,
-              title: p.name,
-              alt: p.alt || p.name,
-            }))}
-            columns="auto"
-            columnWidth={250}
-            gap={12}
-            radius={18}
-            animateFrom="bottom"
-            hoverEffect="zoom"
-            captions="hover"
-            lightbox={false}
-            draggable={false}
-            onItemClick={(item) => router.push(`/product/${String(item.id)}`)}
-          />
-        </Suspense>
-      ) : (
-        fallback
-      )}
-    </div>
+    <>
+      {strip}
+      <div ref={ref} className="hidden md:block">
+        {on ? (
+          <Suspense fallback={fallback}>
+            <Masonry
+              items={photos.map((p) => ({
+                id: p.slug,
+                img: optimised(p.img, 640),
+                width: 400,
+                height: p.tall ? 540 : 420,
+                title: p.name,
+                alt: p.alt || p.name,
+              }))}
+              columns="auto"
+              columnWidth={250}
+              gap={12}
+              radius={18}
+              animateFrom="bottom"
+              hoverEffect="zoom"
+              captions="hover"
+              lightbox={false}
+              draggable={false}
+              onItemClick={(item) => router.push(`/product/${String(item.id)}`)}
+            />
+          </Suspense>
+        ) : (
+          fallback
+        )}
+      </div>
+    </>
   );
 }

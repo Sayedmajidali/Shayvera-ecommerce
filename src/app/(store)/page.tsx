@@ -52,7 +52,7 @@ function SectionHeading({
   cta?: string;
 }) {
   return (
-    <div data-reveal className="mb-8 flex items-end justify-between gap-4 sm:mb-10">
+    <div data-reveal className="mb-6 flex items-end justify-between gap-4 sm:mb-10">
       <div>
         <p className="text-brand flex items-center gap-2 text-xs font-semibold tracking-[0.22em] uppercase">
           <span className="bg-leaf h-px w-6" aria-hidden />
@@ -63,7 +63,7 @@ function SectionHeading({
       {href && (
         <Link
           href={href}
-          className="group text-primary hidden items-center gap-1.5 text-sm font-semibold sm:flex"
+          className="group text-primary flex shrink-0 items-center gap-1.5 text-sm font-semibold"
         >
           <span className="link-draw">{cta ?? "View all"}</span>
           <span className="bg-primary/10 group-hover:bg-primary group-hover:text-primary-foreground flex size-7 items-center justify-center rounded-full transition-colors duration-300">
@@ -133,7 +133,7 @@ export default async function HomePage() {
   const seen = new Set<string>();
   const pantry: PantryPhoto[] = [...featured, ...bestsellers, ...newArrivals]
     .filter((p) => p.images[0] && !seen.has(p.slug) && seen.add(p.slug))
-    .slice(0, 10)
+    .slice(0, 8)
     .map((p, i) => ({
       slug: p.slug,
       name: p.name,
@@ -228,7 +228,7 @@ export default async function HomePage() {
             </ul>
           </div>
           {heroImage && (
-            <figure className="relative mx-auto w-full max-w-md lg:mr-0">
+            <figure className="relative mx-auto w-full max-w-[17rem] sm:max-w-md lg:mr-0">
               <div
                 className="relative w-full overflow-hidden rounded-[1.5rem] bg-[#fbf8f1] shadow-2xl shadow-black/25 lg:rounded-[2rem]"
                 style={{ aspectRatio: heroImage.ratio }}
@@ -262,7 +262,7 @@ export default async function HomePage() {
       <Ticker />
 
       {/* Value props */}
-      <section className="container-page py-14">
+      <section className="container-page py-10 sm:py-14">
         <div data-reveal-stagger className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {[
             {
@@ -312,7 +312,7 @@ export default async function HomePage() {
 
       {/* Featured categories */}
       {featuredCategories.length > 0 && (
-        <section className="container-page pt-6 pb-20">
+        <section className="container-page pt-2 pb-14 sm:pt-6 sm:pb-20">
           <SectionHeading
             eyebrow="Explore"
             title="Shop by category"
@@ -335,10 +335,10 @@ export default async function HomePage() {
                     className="zoom-img object-cover"
                   />
                 )}
-                <div className="from-deep/85 via-deep/10 absolute inset-0 bg-gradient-to-t to-transparent transition-opacity duration-500 group-hover:opacity-90" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white sm:p-5">
+                <div className="from-deep/95 via-deep/60 absolute inset-0 bg-gradient-to-t via-40% to-transparent transition-opacity duration-500 group-hover:opacity-90" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3.5 text-white sm:p-5">
                   <div className="transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-1">
-                    <h3 className="heading-display text-xl sm:text-2xl">{c.name}</h3>
+                    <h3 className="heading-display text-lg leading-tight sm:text-2xl">{c.name}</h3>
                     <p className="mt-1 text-sm text-white/80">
                       {c._count.products} products
                       <span className="ml-1.5 inline-block -translate-x-1 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100">
@@ -346,7 +346,7 @@ export default async function HomePage() {
                       </span>
                     </p>
                   </div>
-                  <span className="group-hover:bg-brand flex size-9 shrink-0 items-center justify-center rounded-full bg-white/25 transition-[background-color,transform] duration-300 group-hover:-rotate-45">
+                  <span className="group-hover:bg-brand flex size-8 shrink-0 items-center justify-center rounded-full bg-white/25 transition-[background-color,transform] duration-300 group-hover:-rotate-45 sm:size-9">
                     <ArrowRight className="size-4" aria-hidden />
                   </span>
                 </div>
@@ -358,17 +358,17 @@ export default async function HomePage() {
 
       {/* Featured products */}
       {featured.length > 0 && (
-        <section className="container-page pb-20">
+        <section className="container-page pb-14 sm:pb-20">
           <SectionHeading eyebrow="Curated" title="Our favourites" href="/shop?sort=featured" />
-          <ProductGrid products={featured.slice(0, 8)} />
+          <ProductGrid products={featured.slice(0, 8)} scroll />
         </section>
       )}
 
       {/* Promo banner */}
-      <section className="container-page pb-20">
+      <section className="container-page pb-14 sm:pb-20">
         <div
           data-reveal
-          className="bg-deep-aura text-deep-foreground relative overflow-hidden rounded-[2rem] px-6 py-14 sm:px-12 lg:px-16"
+          className="bg-deep-aura text-deep-foreground relative overflow-hidden rounded-[2rem] px-6 py-10 sm:px-12 sm:py-14 lg:px-16"
         >
           {site.promoBanner && (
             <>
@@ -398,7 +398,7 @@ export default async function HomePage() {
               </p>
               <SplitHeading
                 text="10% off your first order"
-                className="heading-display mt-3 text-4xl sm:text-5xl"
+                className="heading-display mt-3 text-3xl sm:text-5xl"
                 splitType="chars"
                 effect="rise"
               />
@@ -422,18 +422,18 @@ export default async function HomePage() {
       </section>
 
       {/* Bestsellers & new arrivals */}
-      <section className="container-page pb-20">
+      <section className="container-page pb-14 sm:pb-20">
         <SectionHeading eyebrow="Loved by many" title="Bestsellers" href="/shop?sort=bestselling" />
-        <ProductGrid products={bestsellers} />
+        <ProductGrid products={bestsellers} scroll />
       </section>
-      <section className="container-page pb-20">
+      <section className="container-page pb-14 sm:pb-20">
         <SectionHeading eyebrow="Just landed" title="New arrivals" href="/shop?sort=newest" />
-        <ProductGrid products={newArrivals} />
+        <ProductGrid products={newArrivals} scroll />
       </section>
 
       {/* From our pantry (React Bits Masonry) */}
       {pantry.length >= 4 && (
-        <section className="container-page pb-20">
+        <section className="container-page pb-14 sm:pb-20">
           <SectionHeading
             eyebrow="From our pantry"
             title="A closer look"
@@ -454,14 +454,17 @@ export default async function HomePage() {
 
       {/* Testimonials */}
       {testimonials.length > 0 && (
-        <section className="bg-card border-y py-20">
+        <section className="bg-card border-y py-14 sm:py-20">
           <div className="container-page">
             <SectionHeading eyebrow="Kind words" title="From our customers" />
-            <div data-reveal-stagger className="grid gap-5 md:grid-cols-3">
+            <div
+              data-reveal-stagger
+              className={`-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:gap-5 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden ${testimonials.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}
+            >
               {testimonials.map((t) => (
                 <figure
                   key={t.id}
-                  className="lift bg-background hover:border-primary/20 relative flex flex-col overflow-hidden rounded-3xl border p-7"
+                  className="lift bg-background hover:border-primary/20 relative flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border p-6 sm:p-7 md:w-auto"
                 >
                   <Quote
                     className="text-leaf/30 absolute -top-2 -right-2 size-24 rotate-12"
@@ -488,7 +491,7 @@ export default async function HomePage() {
       )}
 
       {/* Newsletter */}
-      <section className="container-page pt-20">
+      <section className="container-page pt-14 sm:pt-20">
         <div
           data-reveal
           className="bg-leaf-soft/60 border-leaf/30 relative mx-auto max-w-4xl overflow-hidden rounded-[2rem] border px-6 py-12 text-center sm:px-12"

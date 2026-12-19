@@ -14,14 +14,19 @@ import type { ProductCardData } from "@/server/modules/catalog/queries";
 export function ProductCard({
   product,
   priority = false,
+  className,
 }: {
   product: ProductCardData;
   priority?: boolean;
+  className?: string;
 }) {
   const [primary, secondary] = product.images;
   return (
     <article
-      className="group lift bg-card hover:border-border relative flex flex-col rounded-2xl border border-transparent p-2 pb-4"
+      className={cn(
+        "group lift bg-card hover:border-border relative flex flex-col rounded-2xl border border-transparent p-2 pb-4",
+        className,
+      )}
       data-testid="product-card"
     >
       {/* Same destination as the title link below: hidden from keyboard and screen readers so each
@@ -118,6 +123,7 @@ export function ProductGrid({
   priorityCount = 0,
   heading,
   reveal = true,
+  scroll = false,
 }: {
   products: ProductCardData[];
   priorityCount?: number;
@@ -131,16 +137,25 @@ export function ProductGrid({
    * the first row is already visible and a fade would only delay the largest paint.
    */
   reveal?: boolean;
+  /** Phones: one sideways-scrolling row instead of a tall grid (grid from md up). */
+  scroll?: boolean;
 }) {
   const grid = (
     <div
       className={cn(
         "grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-4 md:grid-cols-3 lg:gap-x-5 lg:gap-y-8 xl:grid-cols-4",
+        scroll &&
+          "max-md:-mx-4 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:[scrollbar-width:none] max-md:overflow-x-auto max-md:px-4 max-md:pb-2 sm:max-md:-mx-6 sm:max-md:scroll-px-6 sm:max-md:px-6 max-md:[&::-webkit-scrollbar]:hidden",
       )}
       data-reveal-stagger={reveal ? "" : undefined}
     >
       {products.map((p, i) => (
-        <ProductCard key={p.id} product={p} priority={i < priorityCount} />
+        <ProductCard
+          key={p.id}
+          product={p}
+          priority={i < priorityCount}
+          className={scroll ? "max-md:w-[44%] max-md:shrink-0 max-md:snap-start" : undefined}
+        />
       ))}
     </div>
   );
