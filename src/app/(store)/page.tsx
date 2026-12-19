@@ -117,14 +117,14 @@ export default async function HomePage() {
     await Promise.all([getHomeData(), getStoreSettings(), getSiteImages()]);
   // Admin → Site images can replace the hero photo; otherwise a featured product photo is used.
   const productHero = featured.flatMap((p) => p.images.slice(0, 1))[0];
-  // One hero photo, shown whole: the frame takes the photo's own shape (kept between 4:5 and 5:4).
+  // One hero photo, shown whole: the frame takes the photo's own shape (portrait 4:5 to wide 2:1).
   const heroImage = site.heroPrimary
     ? {
         url: site.heroPrimary.url,
         alt: site.heroPrimary.alt || "Shayvera Food",
         ratio:
           site.heroPrimary.width && site.heroPrimary.height
-            ? Math.min(1.25, Math.max(0.8, site.heroPrimary.width / site.heroPrimary.height))
+            ? Math.min(2, Math.max(0.8, site.heroPrimary.width / site.heroPrimary.height))
             : 0.8,
       }
     : productHero && { ...productHero, ratio: 0.8 };
@@ -165,7 +165,9 @@ export default async function HomePage() {
     <>
       {/* Hero: an inset deep-green panel with the photo on a cream card. */}
       <section className="container-page pt-4 pb-10 sm:pt-6 sm:pb-14">
-        <div className="bg-deep-aura text-deep-foreground relative grid items-center gap-8 overflow-hidden rounded-[2rem] px-5 pt-10 pb-5 sm:px-10 sm:pt-14 sm:pb-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:rounded-[2.5rem] lg:px-14 lg:py-14 xl:px-16">
+        <div
+          className={`bg-deep-aura text-deep-foreground relative grid items-center gap-8 overflow-hidden rounded-[2rem] px-5 pt-10 pb-6 sm:px-10 sm:pt-14 sm:pb-10 lg:gap-12 lg:rounded-[2.5rem] lg:px-14 lg:py-14 xl:px-16 ${heroImage && heroImage.ratio > 1.1 ? "lg:grid-cols-[1fr_1.15fr]" : "lg:grid-cols-[1.1fr_1fr]"}`}
+        >
           <Image
             src="/brand/mark.svg"
             alt=""
@@ -228,7 +230,9 @@ export default async function HomePage() {
             </ul>
           </div>
           {heroImage && (
-            <figure className="relative mx-auto w-full max-w-[17rem] sm:max-w-md lg:mr-0">
+            <figure
+              className={`mx-auto w-full lg:mr-0 ${heroImage.ratio > 1.1 ? "max-w-xl lg:max-w-none" : "max-w-[17rem] sm:max-w-md"}`}
+            >
               <div
                 className="relative w-full overflow-hidden rounded-[1.5rem] bg-[#fbf8f1] shadow-2xl shadow-black/25 lg:rounded-[2rem]"
                 style={{ aspectRatio: heroImage.ratio }}
@@ -238,19 +242,19 @@ export default async function HomePage() {
                   alt={heroImage.alt}
                   fill
                   priority
-                  sizes="(min-width: 1024px) 28rem, (min-width: 640px) 28rem, 100vw"
+                  sizes="(min-width: 1024px) 40vw, (min-width: 640px) 36rem, 100vw"
                   className="object-contain"
                   data-testid="home-primary-hero-image"
                 />
               </div>
-              <figcaption className="text-deep mt-3 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-[13px] leading-snug font-medium shadow-lg sm:text-sm lg:absolute lg:-bottom-5 lg:-left-8 lg:mt-0 lg:max-w-[17rem]">
+              <figcaption className="mt-4 flex items-center gap-3 text-[13px] leading-snug text-white/85 italic sm:mt-5 sm:text-sm">
                 <Image
                   src="/brand/mark.svg"
                   alt=""
                   width={45}
                   height={30}
                   unoptimized
-                  className="h-6 w-auto shrink-0"
+                  className="h-6 w-auto shrink-0 brightness-0 invert"
                 />
                 What we wouldn’t feed our own family, we won’t sell to yours.
               </figcaption>
