@@ -16,8 +16,8 @@ export const SITE_IMAGE_SLOTS = [
     slot: "heroPrimary",
     defaultNote: "Photo of your first featured product",
     label: "Home hero — main photo",
-    where: "Large arched photo at the top of the home page.",
-    recommended: "Portrait, about 1200×1500px.",
+    where: "Large photo at the top of the home page, shown whole in a rounded frame.",
+    recommended: "Portrait (4:5) or square, about 1200×1500px.",
     defaultUrl: null, // first featured product photo
     minDimension: 400,
   },
@@ -25,7 +25,7 @@ export const SITE_IMAGE_SLOTS = [
     slot: "heroSecondary",
     defaultNote: "Photo of your second featured product",
     label: "Home hero — round photo",
-    where: "Smaller round photo beside the main hero photo.",
+    where: "Not shown on the home page in the current design (kept for later use).",
     recommended: "Square, at least 800×800px.",
     defaultUrl: null, // second featured product photo
     minDimension: 300,

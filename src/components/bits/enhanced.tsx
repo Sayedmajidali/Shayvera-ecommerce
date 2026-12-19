@@ -28,7 +28,7 @@ const SAFFRON = "#cc6824";
 export function StarCta({ href, children }: { href: string; children: ReactNode }) {
   const [ref, on] = useEnhance<HTMLSpanElement>("interaction", true, { finePointer: true });
   const plainClass =
-    "bg-primary text-primary-foreground inline-flex h-12 items-center gap-2 rounded-full px-7 text-[15px] font-medium shadow-xs transition hover:shadow-[0_10px_24px_-10px_var(--primary)] active:scale-[0.97] [&_svg]:size-4 [&_svg]:transition-transform hover:[&_svg]:translate-x-1";
+    "bg-primary text-primary-foreground inline-flex h-12 items-center gap-2 rounded-full px-6 text-[15px] whitespace-nowrap sm:px-7 font-medium shadow-xs transition hover:shadow-[0_10px_24px_-10px_var(--primary)] active:scale-[0.97] [&_svg]:size-4 [&_svg]:transition-transform hover:[&_svg]:translate-x-1";
   const plain = (
     <Link href={href} className={plainClass}>
       {children}
@@ -52,7 +52,7 @@ export function StarCta({ href, children }: { href: string; children: ReactNode 
             duration={5}
             stars={2}
             glow={0.7}
-            className="inline-flex h-12 items-center gap-2 px-7 text-[15px] font-medium [&_svg]:size-4"
+            className="inline-flex h-12 items-center gap-2 px-7 text-[15px] font-medium whitespace-nowrap [&_svg]:size-4"
           >
             {children}
           </StarBorder>

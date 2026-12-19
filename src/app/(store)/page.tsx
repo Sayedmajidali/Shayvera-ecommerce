@@ -116,16 +116,19 @@ function CssTicker() {
 export default async function HomePage() {
   const [{ categories, featured, bestsellers, newArrivals, testimonials }, settings, site] =
     await Promise.all([getHomeData(), getStoreSettings(), getSiteImages()]);
-  // Admin → Site images can replace the hero photos; otherwise featured product photos are used.
-  const productHero = featured.flatMap((p) => p.images.slice(0, 1)).slice(0, 2);
-  const heroImages = [
-    site.heroPrimary
-      ? { url: site.heroPrimary.url, alt: site.heroPrimary.alt || "Shayvera Food" }
-      : productHero[0],
-    site.heroSecondary
-      ? { url: site.heroSecondary.url, alt: site.heroSecondary.alt || "Shayvera Food" }
-      : productHero[1],
-  ];
+  // Admin → Site images can replace the hero photo; otherwise a featured product photo is used.
+  const productHero = featured.flatMap((p) => p.images.slice(0, 1))[0];
+  // One hero photo, shown whole: the frame takes the photo's own shape (kept between 4:5 and 5:4).
+  const heroImage = site.heroPrimary
+    ? {
+        url: site.heroPrimary.url,
+        alt: site.heroPrimary.alt || "Shayvera Food",
+        ratio:
+          site.heroPrimary.width && site.heroPrimary.height
+            ? Math.min(1.25, Math.max(0.8, site.heroPrimary.width / site.heroPrimary.height))
+            : 0.8,
+      }
+    : productHero && { ...productHero, ratio: 0.8 };
   const featuredCategories = categories.filter((c) => c.isFeatured).slice(0, 4);
   // Real product photos for the "From our pantry" gallery (one per product, no duplicates).
   const seen = new Set<string>();
@@ -163,68 +166,45 @@ export default async function HomePage() {
     <>
       {/* Hero */}
       <section className="bg-aura relative overflow-hidden">
-        <Image
-          src="/brand/mark.svg"
-          alt=""
-          width={440}
-          height={296}
-          unoptimized
-          className="parallax-slow pointer-events-none absolute -top-10 -left-24 hidden w-[420px] opacity-[0.05] select-none lg:block"
-        />
-        <div
-          className="parallax-slow bg-leaf/20 pointer-events-none absolute top-1/3 right-[8%] hidden size-72 rounded-full blur-3xl lg:block"
-          aria-hidden
-        />
-        <div className="container-page grid items-center gap-12 pt-10 pb-16 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24">
-          <div>
-            <p className="animate-fade-up border-primary/15 bg-card/90 text-primary inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-semibold tracking-[0.2em] uppercase">
-              <span className="bg-leaf size-1.5 rounded-full" aria-hidden />
+        <div className="container-page grid items-center gap-10 pt-8 pb-14 sm:pt-12 lg:grid-cols-2 lg:gap-16 lg:pt-16 lg:pb-24">
+          <div className="max-w-xl">
+            <p className="animate-fade-up text-primary flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] uppercase">
+              <span className="bg-leaf h-px w-6" aria-hidden />
               Spices · Dry fruits · Makhana · Herbal
             </p>
-            <h1 className="reveal-words reveal-words-load heading-display mt-6 text-[2.75rem] leading-[1.04] sm:text-6xl xl:text-7xl">
+            <h1 className="reveal-words reveal-words-load heading-display mt-4 text-[2.5rem] leading-[1.05] sm:mt-5 sm:text-6xl xl:text-7xl">
               <span className="rw" style={{ "--w": 0 } as React.CSSProperties}>
                 Rooted in trust,
               </span>{" "}
-              <span className="rw relative" style={{ "--w": 3 } as React.CSSProperties}>
+              <span className="rw" style={{ "--w": 3 } as React.CSSProperties}>
                 <em className="text-brand not-italic">crafted with care.</em>
-                <svg
-                  viewBox="0 0 300 20"
-                  preserveAspectRatio="none"
-                  className="text-leaf absolute -bottom-2 left-0 h-3 w-full"
-                  aria-hidden
-                >
-                  <path
-                    d="M3 14 C 70 4, 150 4, 297 11"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                    pathLength={1}
-                    className="draw-line"
-                  />
-                </svg>
               </span>
             </h1>
             <p
-              className="animate-fade-up text-muted-foreground mt-7 max-w-lg text-lg leading-8"
+              className="animate-fade-up text-muted-foreground mt-5 max-w-md text-base leading-7 sm:mt-6 sm:text-lg sm:leading-8"
               style={{ animationDelay: "380ms" }}
             >
               Simple, authentic food made from ingredients we can trust — carefully selected,
               processed with care and hygienically packed for Indian kitchens.
             </p>
             <div
-              className="animate-fade-up mt-8 flex flex-wrap gap-3"
+              className="animate-fade-up mt-7 flex flex-wrap gap-3 sm:mt-8"
               style={{ animationDelay: "500ms" }}
             >
               <StarCta href="/shop">
                 Shop the pantry <ArrowRight />
               </StarCta>
-              <Button asChild size="lg" variant="outline">
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-12 rounded-full px-6 sm:px-7"
+              >
                 <Link href="/about">Our promise</Link>
               </Button>
             </div>
             <ul
-              className="animate-fade-up text-muted-foreground mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm"
+              className="animate-fade-up text-muted-foreground mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t pt-5 text-[13px] sm:mt-10 sm:gap-x-6 sm:pt-6 sm:text-sm"
               style={{ animationDelay: "620ms" }}
             >
               {[
@@ -232,61 +212,42 @@ export default async function HomePage() {
                 "Carefully sourced",
                 settings.codEnabled ? "Cash on Delivery" : "Secure payments",
               ].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <span className="bg-primary/10 text-primary flex size-5 items-center justify-center rounded-full">
-                    <Check className="size-3" aria-hidden />
-                  </span>
+                <li key={t} className="flex items-center gap-1.5">
+                  <Check className="text-primary size-4" aria-hidden />
                   {t}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="relative mx-auto grid w-full max-w-xl grid-cols-5 gap-4">
-            {heroImages[0] && (
-              <div className="shadow-lift relative col-span-3 aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-3xl">
+          {heroImage && (
+            <figure className="relative mx-auto w-full max-w-md lg:mr-0 lg:max-w-[30rem]">
+              <div
+                className="bg-card shadow-lift relative w-full overflow-hidden rounded-[2rem]"
+                style={{ aspectRatio: heroImage.ratio }}
+              >
                 <Image
-                  src={heroImages[0].url}
-                  alt={heroImages[0].alt}
+                  src={heroImage.url}
+                  alt={heroImage.alt}
                   fill
                   priority
-                  sizes="(min-width: 1024px) 30vw, 60vw"
-                  className="parallax object-contain lg:object-cover"
+                  sizes="(min-width: 1024px) 45vw, (min-width: 640px) 28rem, 100vw"
+                  className="object-contain"
                   data-testid="home-primary-hero-image"
                 />
               </div>
-            )}
-            {heroImages[1] && (
-              <div className="col-span-2 mt-20 flex flex-col gap-4">
-                <div className="shadow-lift relative aspect-square overflow-hidden rounded-full">
-                  <Image
-                    src={heroImages[1].url}
-                    alt={heroImages[1].alt}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 20vw, 40vw"
-                    className="parallax object-contain lg:object-cover"
-                  />
-                </div>
-                <div className="bg-card shadow-soft animate-float rounded-2xl border p-4 [animation-delay:-3s]">
-                  <Image
-                    src="/brand/mark.svg"
-                    alt=""
-                    width={45}
-                    height={30}
-                    unoptimized
-                    className="h-7 w-auto"
-                  />
-                  <p className="mt-2 text-sm leading-snug font-semibold">
-                    What we wouldn’t feed our own family, we won’t sell to yours.
-                  </p>
-                </div>
-              </div>
-            )}
-            <div
-              className="bg-leaf/25 absolute -right-6 -bottom-6 -z-10 size-40 rounded-full blur-2xl"
-              aria-hidden
-            />
-          </div>
+              <figcaption className="bg-card/95 shadow-soft absolute -bottom-5 left-4 flex max-w-[16rem] items-center gap-3 rounded-2xl border px-4 py-3 text-[13px] leading-snug font-medium backdrop-blur sm:left-6 sm:max-w-xs sm:text-sm">
+                <Image
+                  src="/brand/mark.svg"
+                  alt=""
+                  width={45}
+                  height={30}
+                  unoptimized
+                  className="h-6 w-auto shrink-0"
+                />
+                What we wouldn’t feed our own family, we won’t sell to yours.
+              </figcaption>
+            </figure>
+          )}
         </div>
       </section>
 
